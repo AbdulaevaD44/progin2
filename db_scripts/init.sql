@@ -13,3 +13,10 @@ CREATE TABLE "Tasks" (
     "IsCompleted" BOOLEAN NOT NULL,
     "PlantId" UUID NULL REFERENCES "Plants"("Id") ON DELETE SET NULL
 );
+
+CREATE TABLE "Users" (
+    "Id" UUID PRIMARY KEY,
+    "Username" VARCHAR(50) NOT NULL UNIQUE,
+    "PasswordHash" VARCHAR(100) NOT NULL,
+    "Role" VARCHAR(20) NOT NULL
+);

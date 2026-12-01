@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "https://automatic-rotary-phone-wrw764jpwpv4fg9wq-5210.app.github.dev",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

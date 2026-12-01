@@ -7,7 +7,7 @@ import { Plant } from '../models/plant';
   providedIn: 'root'
 })
 export class PlantService {
-  private apiUrl = 'https://unhallowed-owl-wrw764jpwj5w3947p-5210.app.github.dev/api/plants';
+  private apiUrl = '/api/plants'; 
 
   constructor(private http: HttpClient) { }
 

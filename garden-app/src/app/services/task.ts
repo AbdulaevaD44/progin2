@@ -7,7 +7,7 @@ import { Task } from '../models/task';
   providedIn: 'root'
 })
 export class TaskService {
-  private apiUrl = 'https://unhallowed-owl-wrw764jpwj5w3947p-5210.app.github.dev/api/Tasks';
+  private apiUrl = '/api/tasks'; 
 
   constructor(private http: HttpClient) { }
 

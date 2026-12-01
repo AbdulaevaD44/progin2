@@ -1,9 +1,11 @@
 using Garden.Application.Dtos;
 using Garden.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Garden.Api.Controllers;
 
+[Authorize] 
 [ApiController]
 [Route("api/[controller]")]
 public class PlantsController : ControllerBase
