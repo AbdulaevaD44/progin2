@@ -1,0 +1,35 @@
+name: PR Checks
+
+on:
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  run-unit-tests:
+    uses: ./.github/workflows/unit.yml
+
+  client-build:
+    runs-on: ubuntu-latest
+    needs: run-unit-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        working-directory: ./garden-app
+        run: npm ci
+      - name: Build Angular for production
+        working-directory: ./garden-app
+        run: npm run build -- --configuration production
+
+  api-build:
+    runs-on: ubuntu-latest
+    needs: run-unit-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build API
+        run: dotnet build backend/GardenApp.sln --configuration Release
