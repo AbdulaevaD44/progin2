@@ -15,7 +15,7 @@ jobs:
         run: npm ci
       - name: Run Angular tests
         working-directory: ./garden-app
-        run: npm test -- --watch=false --browsers=ChromeHeadless --no-sandbox
+        run: npm test -- --watch=false --browsers=ChromeHeadless
 
   api-unit:
     runs-on: ubuntu-latest
