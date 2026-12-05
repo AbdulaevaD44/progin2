@@ -1,0 +1,15 @@
+<div class="container">
+    <div class="form-box">
+        <h2 style="text-align: center;">Вход в систему</h2>
+        
+        <div *ngIf="error" style="color: red; margin-bottom: 10px; text-align: center;">{{ error }}</div>
+
+        <label>Логин</label>
+        <input type="text" [(ngModel)]="username" placeholder="admin">
+        
+        <label>Пароль</label>
+        <input type="password" [(ngModel)]="password" placeholder="12345">
+        
+        <button style="width: 100%;" (click)="login()">Войти</button>
+    </div>
+</div>
