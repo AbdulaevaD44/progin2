@@ -22,7 +22,8 @@ builder.Services.AddScoped<ITaskRepository>(provider => new TaskRepository(conne
 builder.Services.AddScoped<AuthService>();
 
 // Настройка JWT
-var key = Encoding.ASCII.GetBytes("MySuperSecretKeyForGardenApp1234567890!");
+var jwtSecret = builder.Configuration["Jwt:Secret"] ?? "DefaultKeyIfNotSet";
+var key = Encoding.ASCII.GetBytes(jwtSecret);
 builder.Services.AddAuthentication(x =>
 {
     x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;

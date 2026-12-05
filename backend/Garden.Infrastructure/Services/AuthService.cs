@@ -4,17 +4,20 @@ using System.Text;
 using Garden.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.Extensions.Configuration;
 
 namespace Garden.Infrastructure.Services;
 
 public class AuthService
 {
     private readonly AppDbContext _context;
-    private readonly string _jwtSecret = "MySuperSecretKeyForGardenApp1234567890!";
+    private readonly string _jwtSecret;
 
-    public AuthService(AppDbContext context)
+    // Добавили IConfiguration в конструктор
+    public AuthService(AppDbContext context, IConfiguration configuration)
     {
         _context = context;
+        _jwtSecret = configuration["Jwt:Secret"] ?? "DefaultKeyIfNotSet"; // <-- Берем из конфига
     }
 
     public string GenerateToken(User user)
